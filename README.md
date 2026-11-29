@@ -1,96 +1,186 @@
+<div align="center">
+
 # Agent Aggregator
 
-One web UI for running several coding agents (Claude Code, Codex, Gemini CLI, Aider, OpenCode, any [Agent Client Protocol](https://agentclientprotocol.com) agent, or your own CLI) on the same task at the same time. You can watch them side by side, keep chatting with each one, approve their risky steps, hand work from one agent to another, and ship the best result as a commit, a merge, or a pull request.
+**Every coding agent. One window.**
 
-Several ideas are borrowed from [T3 Code](https://github.com/pingdotgg/t3code): typed wire contracts shared by server and client, a single adapter boundary for agent protocols, approvals that can always be declined, and one-button git shipping. This project keeps its own focus on **running many agents in parallel and comparing them**.
+Send one prompt to Claude Code, Codex, Gemini CLI and more. Watch them work side by side,<br />
+approve their risky steps, and ship the best result as a commit, a merge or a pull request.
 
-```
-┌────────────── React + TS (Vite) ──────────────┐  REST + WebSocket  ┌──────────── Node + TS server ────────────┐
-│ Composer: agents, permissions, isolation      │ ─────────────────► │ Orchestrator: turns, approvals, handoff, │
-│ Run panels: conversation, approvals,          │ ◄── live events ── │              commit / merge / PR          │
-│   follow-ups, diff, hand off, ship            │                    │ drivers.ts (the only protocol code)      │
-└───────────────────────────────────────────────┘                    │  ├─ CliSession: process per message      │
-              ▲   packages/contracts (types)   ▲                     │  └─ AcpSession: JSON-RPC over stdio      │
-              └────────────────────────────────┘                     │ git worktree per run · JSON store        │
-                                                                     └──────────────────────────────────────────┘
-```
+![Node](https://img.shields.io/badge/node-%E2%89%A522.18-339933?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Runs locally](https://img.shields.io/badge/runs-locally-111111)
+
+</div>
+
+---
+
+## Why
+
+Each coding agent is good at different things, and the only way to know which one handles *your* task best is to try them. Doing that by hand means juggling terminals, copying prompts and untangling edits that land in the same files.
+
+Agent Aggregator runs them **in parallel, each in its own git worktree**, streams everything into one UI, and lets you keep the winner.
+
+- **No new accounts or API keys.** It drives the agent CLIs you already have installed and signed in, on the plans you already pay for.
+- **Nothing leaves your machine that wouldn't anyway.** The server listens on `localhost` only. Each agent talks to its own provider, exactly as it does in your terminal.
+- **Your checkout is safe.** Agents work on `agent/*` branches. Your working tree only changes when you click **Merge**.
 
 ## Features
 
 | | |
 |---|---|
-| **Parallel runs** | One prompt goes to N agents at once. |
-| **Threads** | Each agent's panel is a conversation, and you can send follow-ups. Claude Code resumes its own session (`--resume`). ACP agents keep their session alive. Other CLIs get the earlier conversation sent back as context. |
-| **Approvals** | In *Ask me* mode, ACP agents pause before risky steps and an approval card appears. Every request can be declined. *Read-only* auto-declines, and *Auto-edit* auto-approves. CLI agents can't pause, so in *Ask me* they run read-only and the UI tells you so. |
-| **Handoff** | Pass a finished run to another agent. Its work is committed as a checkpoint, and the new agent starts on a branch made from it, with the original task, the previous agent's report, and its diff stat. |
-| **Ship** | Commit to the agent's branch, merge it into your checkout (a conflicting merge is aborted, leaving your checkout untouched), or push and open a GitHub PR with `gh`. |
-| **Isolation** | Each run can get its own `git worktree` on a branch named `agent/<agent>-<id>`, so parallel edits never collide. |
-| **Diffs** | The **Changes** tab compares each run with the commit it started from, so you see committed and uncommitted changes. |
-| **Live and persistent** | Output streams over WebSocket. Tasks, conversations and git state survive restarts (`data/db.json`). |
-| **Mocks** | `Mock CLI Agent` and `Mock ACP Agent` let you try every feature without installing or paying for an agent. |
+| **Side by side** | One prompt goes to every agent you pick, so you can compare their real output and diffs. |
+| **Real conversations** | Each agent's panel is a thread you can keep replying in. Claude Code resumes its own session, ACP agents keep a live session, and other CLIs are given the earlier conversation as context. |
+| **Approve risky steps** | In *Ask me* mode, ACP agents pause before edits and commands and show an approval card. You can decline anything. |
+| **Hand off work** | Let one agent plan and another finish. The next agent starts from the previous agent's branch, with its report and diff summary. |
+| **Isolated by default** | Every run gets its own `git worktree`, so parallel edits never collide. |
+| **Ship in one click** | Commit to the agent's branch, merge into your checkout (a conflicting merge is aborted cleanly), or push and open a PR with `gh`. |
+| **Live and persistent** | Output streams over WebSocket. Tasks, threads and git state survive restarts, and each task has its own link (`/app/t/<id>`). |
+| **Try it for free** | Built-in mock agents let you try every feature without installing or paying for anything. |
 
 ## Quick start
 
-You need Node **22.18+** (the server runs TypeScript directly through Node's type stripping, with no build step) and git. Install and sign in to whichever agent CLIs you want to use.
+**Requirements:** Node **22.18+**, git, and at least one coding agent CLI installed and signed in. Without one, you can still use the mock agents.
 
-```powershell
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
 npm install
 npm run build
 npm start
 ```
 
-Then open http://localhost:4000 for the landing page, or go straight to the app at http://localhost:4000/app. Each task has its own link (`/app/t/<task-id>`), so you can bookmark it or reload the page without losing your place.
+Open **http://localhost:4000/app**. The landing page is at http://localhost:4000.
 
-| Command | |
+Then:
+
+1. Write a prompt and pick the agents to run.
+2. Choose a permission mode (see below) and leave **Worktree** on.
+3. Watch the runs, approve requests, and reply in any panel.
+4. Open **Changes** to compare diffs, then **Ship** the one you like.
+
+### Permission modes
+
+| Mode | What agents may do |
 |---|---|
-| `npm run dev` | Hot reload: UI on :5173, API on :4000 |
-| `npm test` | 18 server tests (approvals, threads, handoff, merge, …) using the mock agents |
-| `npm run typecheck` | `tsc` across contracts, server and client |
+| **Read-only** | Look around and plan. All write requests are declined. |
+| **Ask me** | ACP agents ask before each risky step. CLI agents can't pause, so they run read-only, and the UI says so. |
+| **Auto-edit** | Edit files without asking. Best combined with worktree isolation. |
 
-## Agents
+## Supported agents
 
-| Agent | Protocol | Approvals | Follow-ups | Invocation |
-|---|---|---|---|---|
-| Claude Code | CLI | – | native resume | `claude -p --output-format stream-json --permission-mode plan\|acceptEdits [--resume id]` |
-| Codex CLI | CLI | – | transcript | `codex exec --sandbox read-only \| --full-auto -` |
-| Gemini CLI | CLI | – | transcript | `gemini [--approval-mode auto_edit]` |
-| Aider | CLI | – | transcript | `aider --message … --no-auto-commits [--dry-run]` |
-| Claude Code (ACP) | ACP | ✓ | live session | `claude-code-acp` (`npm i -g @zed-industries/claude-code-acp`) |
+Agents are detected on your `PATH` automatically. Click **refresh** under *Agents* in the sidebar after installing one.
+
+| Agent | Protocol | Approvals | Follow-ups | Install |
+|---|---|:---:|---|---|
+| Claude Code | CLI | – | native resume | `npm i -g @anthropic-ai/claude-code` |
+| Codex | CLI | – | transcript | `npm i -g @openai/codex` |
+| Gemini CLI | CLI | – | transcript | `npm i -g @google/gemini-cli` |
+| Aider | CLI | – | transcript | `pip install aider-chat` |
+| Claude Code (ACP) | ACP | ✓ | live session | `npm i -g @zed-industries/claude-code-acp` |
 | Codex (ACP) | ACP | ✓ | live session | `codex-acp` |
 | Gemini CLI (ACP) | ACP | ✓ | live session | `gemini --experimental-acp` |
 | OpenCode (ACP) | ACP | ✓ | live session | `opencode acp` |
-| Mock CLI / Mock ACP | both | ACP mock ✓ | ✓ | built in |
+| Mock CLI / Mock ACP | both | ✓ | ✓ | built in |
 
-The ACP client supports `initialize`, `session/new`, `session/prompt`, `session/cancel`, `session/update` (message and thought chunks, tool calls, plans), `session/request_permission`, and `fs/read_text_file` / `fs/write_text_file`. File access is restricted to the run's working tree, and writes are refused in read-only mode.
+> [!TIP]
+> Use the **ACP** variant of an agent when you want per-step approvals and true multi-turn sessions. [Agent Client Protocol](https://agentclientprotocol.com) agents can pause and ask; one-shot CLIs can't.
 
-### Adding your own agent
+### Add your own agent
 
-Copy `agents.config.example.json` to `agents.config.json` and edit it.
-- `"protocol": "acp"`: `command` and `args` start the agent's ACP server.
-- `"protocol": "cli"`: `{prompt}` and `{mode}` in `args` are substituted at run time. Set `"stdin": true` to send the prompt on stdin instead.
+Copy `agents.config.example.json` to `agents.config.json` and add an entry:
 
-Then click **refresh** under Agents in the sidebar.
+```jsonc
+{
+  "agents": [
+    // Any ACP agent: give the command that starts its ACP server
+    { "id": "kiro-acp", "name": "Kiro (ACP)", "protocol": "acp", "command": "kiro-cli", "args": ["acp"] },
+
+    // Any CLI: {prompt} and {mode} are substituted into args at run time
+    { "id": "opencode-run", "name": "OpenCode (run)", "protocol": "cli", "command": "opencode", "args": ["run", "{prompt}"] },
+
+    // Or send the prompt over stdin
+    { "id": "cursor", "name": "Cursor Agent", "protocol": "cli", "command": "cursor-agent", "args": ["-p"], "stdin": true }
+  ]
+}
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+  UI["React UI<br/>composer · run panels · diffs"] -- REST --> S
+  S -- WebSocket events --> UI
+  subgraph S["Node server"]
+    O["Orchestrator<br/>turns · approvals · handoff · ship"]
+    D["Drivers"]
+    O --> D
+  end
+  D -- "process per turn" --> CLI["CLI agents<br/>claude · codex · gemini · aider"]
+  D -- "JSON-RPC over stdio" --> ACP["ACP agents"]
+  O -- "worktree per run" --> G[("git")]
+```
+
+- **One adapter boundary.** All protocol code lives in [`server/src/drivers.ts`](server/src/drivers.ts): `CliSession` spawns one process per turn and `AcpSession` keeps a JSON-RPC session open.
+- **Typed wire contracts.** Server and client share types from [`packages/contracts`](packages/contracts/src/index.ts).
+- **Diffs against the starting commit.** The *Changes* tab shows both committed and uncommitted work for each run.
+- **ACP file access is sandboxed** to the run's working tree, and writes are refused in read-only mode.
 
 ## Configuration
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `PORT` | `4000` | API/UI port |
-| `HOST` | `127.0.0.1` | Bind address. **Keep this on localhost.** The server runs commands on your machine and has no authentication. |
-| `DATA_DIR` | `./data` | Database and worktrees |
-| `DEFAULT_CWD` | where you ran npm | Prefills the working-directory field |
+| `PORT` | `4000` | Port for the UI and API |
+| `HOST` | `127.0.0.1` | Bind address |
+| `DATA_DIR` | `./data` | Task database and worktrees |
+| `DEFAULT_CWD` | where you ran npm | Prefills the project folder in the composer |
 
-## API
+> [!WARNING]
+> Keep `HOST` on localhost. The server runs agents and git commands on your machine and has **no authentication**.
 
-All types are in [`packages/contracts`](packages/contracts/src/index.ts).
+## Development
+
+```bash
+npm run dev        # UI with hot reload on :5173, API on :4000
+npm test           # server tests (approvals, threads, handoff, merge, …) using the mock agents
+npm run typecheck  # tsc across contracts, server and client
+```
+
+The server runs TypeScript directly through Node's type stripping, so there is no server build step.
+
+<details>
+<summary><b>Project layout</b></summary>
+
+```
+packages/contracts/src/index.ts  Wire types shared by server and client
+server/src/index.ts              Express + WebSocket server
+server/src/orchestrator.ts       Tasks, turns, approvals, handoff, git shipping
+server/src/drivers.ts            CliSession / AcpSession
+server/src/jsonrpc.ts            Newline-delimited JSON-RPC 2.0 (ACP transport)
+server/src/agents.ts             Agent registry and PATH detection
+server/src/parsers.ts            CLI output parsers
+server/src/git.ts                Worktrees, diffs, commit, merge, push, gh pr
+server/src/store.ts              JSON persistence
+server/src/mocks/                Mock CLI and ACP agents
+client/src/landing/              Landing page
+client/src/components/           App UI (shadcn/ui + Tailwind v4 + Radix)
+```
+
+</details>
+
+<details>
+<summary><b>HTTP API</b></summary>
+
+All types live in [`packages/contracts`](packages/contracts/src/index.ts).
 
 | Method | Path | Body / result |
 |---|---|---|
 | GET | `/api/agents[?refresh=1]` | `AgentInfo[]` |
 | GET | `/api/config` | `ServerConfig` |
 | GET | `/api/tasks` · `/api/tasks/:id` | Tasks with run summaries · one task with full output |
-| POST | `/api/tasks` | `CreateTaskRequest { prompt, cwd, agentIds, mode: plan\|ask\|edit, isolate }` |
-| DELETE | `/api/tasks/:id` | Stops runs and removes worktrees and branches |
+| POST | `/api/tasks` | `{ prompt, cwd, agentIds, mode: plan\|ask\|edit, isolate }` |
+| DELETE | `/api/tasks/:id` | Stops runs, removes worktrees and branches |
 | POST | `/api/runs/:id/messages` | `{ prompt }`: send a follow-up |
 | POST | `/api/runs/:id/approval` | `{ approvalId, optionId \| null }` |
 | POST | `/api/runs/:id/handoff` | `{ agentId, note? }` |
@@ -99,27 +189,16 @@ All types are in [`packages/contracts`](packages/contracts/src/index.ts).
 | GET | `/api/runs/:id/diff` | `DiffResult` |
 | WS | `/ws` | `ServerEvent`: `task`, `task:deleted`, `run`, `output` |
 
-## Layout
+</details>
 
-```
-packages/contracts/src/index.ts  Wire types shared by server and client (types only)
-server/src/index.ts              Express + WebSocket server
-server/src/orchestrator.ts       Tasks, turns, approvals, handoff, git shipping
-server/src/drivers.ts            Adapter boundary: CliSession / AcpSession
-server/src/jsonrpc.ts            Newline-delimited JSON-RPC 2.0 (ACP transport)
-server/src/agents.ts             Agent registry, capabilities, PATH detection
-server/src/parsers.ts            CLI output parsers (Claude stream-json, text)
-server/src/git.ts                Worktrees, diffs, commit, merge, push, gh pr
-server/src/store.ts              JSON persistence
-server/src/mocks/                Mock CLI and ACP agents
-client/src/                      React 19 UI (shadcn/ui + Tailwind v4 + Radix, lucide icons, sonner toasts)
-client/src/components/ui/        shadcn/ui primitives (add more with `npx shadcn@latest add <name>` in client/)
-```
+## Roadmap
 
-## Not yet built (ideas from T3 Code)
+- [ ] Per-turn checkpoints with undo
+- [ ] Built-in terminal per worktree
+- [ ] Side-by-side diff comparison across runs
+- [ ] SQLite storage
+- [ ] Desktop app
 
-- Desktop app (Electron) and mobile access
-- Hidden-ref checkpoints and undo per turn
-- Built-in terminal per worktree
-- SQLite and event-sourced storage
-- Remote access with authentication
+## Acknowledgements
+
+Several ideas come from [T3 Code](https://github.com/pingdotgg/t3code): shared typed contracts, a single adapter boundary for agent protocols, approvals that can always be declined, and one-button git shipping.
