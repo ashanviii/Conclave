@@ -12,6 +12,12 @@ approve their risky steps, and ship the best result as a commit, a merge or a pu
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![Runs locally](https://img.shields.io/badge/runs-locally-111111)
 
+<br />
+
+<img src="docs/demo.gif" alt="Conclave demo: two agents run the same task side by side, one pauses for approval, and its change is reviewed and merged" width="100%" />
+
+<sub>Two built-in mock agents run one task in parallel, each on its own branch. One pauses for approval, then its diff is reviewed and merged. · <a href="docs/demo.mp4">Watch with sound (MP4)</a></sub>
+
 </div>
 
 ---
