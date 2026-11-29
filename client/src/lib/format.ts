@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { RunStatus } from '@aggregator/contracts';
+import type { RunStatus } from '@conclave/contracts';
 
 export const ACTIVE = new Set<RunStatus>(['queued', 'running']);
 

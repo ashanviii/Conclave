@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn as nodeSpawn, type ChildProcess } from 'node:child_process';
 import crossSpawn from 'cross-spawn';
-import type { Mode, NewEntry, PermissionKind, PermissionOption, RunMeta } from '@aggregator/contracts';
+import type { Mode, NewEntry, PermissionKind, PermissionOption, RunMeta } from '@conclave/contracts';
 import type { ResolvedAgent } from './agents.ts';
 import { createParser, stripAnsi, truncate } from './parsers.ts';
 import { JsonRpcConnection, RpcError } from './jsonrpc.ts';
@@ -239,7 +239,7 @@ export class AcpSession implements AgentSession {
     const init = await conn.request<{ protocolVersion: number; agentInfo?: { name?: string; version?: string } }>('initialize', {
       protocolVersion: 1,
       clientCapabilities: { fs: { readTextFile: true, writeTextFile: true }, terminal: false },
-      clientInfo: { name: 'agent-aggregator', version: '0.2.0' },
+      clientInfo: { name: 'conclave', version: '0.2.0' },
     });
     const session = await conn.request<{ sessionId: string }>('session/new', { cwd, mcpServers: [] });
     this.sessionId = session.sessionId;

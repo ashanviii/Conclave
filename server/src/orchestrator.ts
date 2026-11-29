@@ -23,7 +23,7 @@ import type {
   Task,
   Turn,
   TurnSource,
-} from '@aggregator/contracts';
+} from '@conclave/contracts';
 import { commandExists, effectiveMode, getAgent, type ResolvedAgent } from './agents.ts';
 import { createSession, type AgentSession, type ApprovalRequest } from './drivers.ts';
 import * as gitOps from './git.ts';
@@ -246,7 +246,7 @@ export class Orchestrator extends EventEmitter {
       await gitOps.pushBranch(run.worktree!, run.branch!);
       run.git.pushedAt = Date.now();
       const body = [
-        `Opened from Agent Aggregator by **${run.agentName}**.`,
+        `Opened from Conclave by **${run.agentName}**.`,
         `### Task\n${task.prompt}`,
         `### Agent summary\n${turnAnswer(run) || '(none)'}`,
       ].join('\n\n');

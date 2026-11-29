@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { AgentInfo, CreateTaskRequest, Mode } from '@aggregator/contracts';
+import type { AgentInfo, CreateTaskRequest, Mode } from '@conclave/contracts';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Kbd } from '@/components/ui/kbd';

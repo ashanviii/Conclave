@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronRightIcon, FileDiffIcon, RefreshCwIcon } from 'lucide-react';
-import type { DiffResult } from '@aggregator/contracts';
+import type { DiffResult } from '@conclave/contracts';
 import { api } from '@/api';
 import { Button } from '@/components/ui/button';
 import { Tip } from '@/components/ui/tooltip';

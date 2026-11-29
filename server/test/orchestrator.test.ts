@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import type { DiffResult, GitActionResult, Run, RunSummary, TaskWithRuns } from '@aggregator/contracts';
+import type { DiffResult, GitActionResult, Run, RunSummary, TaskWithRuns } from '@conclave/contracts';
 import { createServer } from '../src/index.ts';
 
 process.env.MOCK_AGENT_DELAY_MS = '10';
@@ -17,7 +17,7 @@ let repo: string;
 const g = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' });
 
 before(async () => {
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aggregator-test-'));
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'conclave-test-'));
   repo = path.join(tmp, 'repo');
   fs.mkdirSync(repo);
   g('init', '-q', '-b', 'main');

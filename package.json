@@ -1,5 +1,5 @@
 {
-  "name": "coding-agent-aggregator",
+  "name": "conclave",
   "version": "0.2.0",
   "private": true,
   "description": "Orchestrate multiple coding agents (Claude Code, Codex, Gemini, Aider, ACP agents, custom) from one UI",

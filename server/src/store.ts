@@ -1,7 +1,7 @@
 // Tiny JSON-file persistence for tasks and runs.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { OutputEntry, Run, Task } from '@aggregator/contracts';
+import type { OutputEntry, Run, Task } from '@conclave/contracts';
 
 const MAX_OUTPUT_ENTRIES = 5000;
 

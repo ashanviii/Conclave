@@ -42,7 +42,7 @@ const STEPS = [
 const FAQ = [
   {
     q: 'Do I need new API keys or another subscription?',
-    a: 'No. Agent Aggregator runs the coding agents already installed and signed in on your computer, using the plans you already pay for.',
+    a: 'No. Conclave runs the coding agents already installed and signed in on your computer, using the plans you already pay for.',
   },
   {
     q: 'Where does my code go?',
@@ -85,7 +85,7 @@ export default function Landing() {
               <span className="bg-primary text-primary-foreground grid size-7 place-items-center rounded-lg">
                 <TerminalIcon className="size-4" />
               </span>
-              <span className="text-sm font-semibold tracking-tight">Agent Aggregator</span>
+              <span className="text-sm font-semibold tracking-tight">Conclave</span>
             </Link>
             <nav className="text-muted-foreground hidden items-center gap-5 text-sm md:flex">
               {[
@@ -284,7 +284,7 @@ export default function Landing() {
           <div className="text-muted-foreground mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs sm:flex-row sm:px-6">
             <div className="flex items-center gap-2">
               <TerminalIcon className="size-3.5" />
-              Agent Aggregator · Runs on your machine
+              Conclave · Runs on your machine
             </div>
             <div className="flex gap-5">
               <Link href="/app" className="hover:text-foreground transition-colors">App</Link>

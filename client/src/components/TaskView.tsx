@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { EyeIcon, FolderIcon, GitBranchIcon, HandIcon, LayoutGridIcon, MoreHorizontalIcon, Rows3Icon, ScrollTextIcon, Trash2Icon, ZapIcon } from 'lucide-react';
-import type { AgentInfo, OutputEntry, ServerConfig, TaskWithRuns } from '@aggregator/contracts';
+import type { AgentInfo, OutputEntry, ServerConfig, TaskWithRuns } from '@conclave/contracts';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Tip } from '@/components/ui/tooltip';

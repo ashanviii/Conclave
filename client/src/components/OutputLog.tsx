@@ -10,7 +10,7 @@ import {
   SparklesIcon,
   WrenchIcon,
 } from 'lucide-react';
-import type { OutputEntry, Turn } from '@aggregator/contracts';
+import type { OutputEntry, Turn } from '@conclave/contracts';
 import { Button } from '@/components/ui/button';
 import { CopyButton } from '@/components/copy-button';
 import { cn } from '@/lib/utils';

@@ -10,7 +10,7 @@ import type {
   ServerConfig,
   ServerEvent,
   TaskWithRuns,
-} from '@aggregator/contracts';
+} from '@conclave/contracts';
 
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(url, {

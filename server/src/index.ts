@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import express, { type Request, type Response } from 'express';
 import { WebSocketServer, type WebSocket } from 'ws';
-import type { ServerConfig, ServerEvent, TaskWithRuns } from '@aggregator/contracts';
+import type { ServerConfig, ServerEvent, TaskWithRuns } from '@conclave/contracts';
 import { Store } from './store.ts';
 import { Orchestrator, HttpError, summary } from './orchestrator.ts';
 import { ROOT, commandExists, listAgents, publicAgent } from './agents.ts';
@@ -111,7 +111,7 @@ if (isMain) {
   // Bind to localhost only: this server launches processes on your machine.
   const host = process.env.HOST || '127.0.0.1';
   const { server, close } = createServer();
-  server.listen(port, host, () => console.log(`[server] Agent Aggregator on http://${host}:${port}`));
+  server.listen(port, host, () => console.log(`[server] Conclave on http://${host}:${port}`));
   const stop = () => {
     close();
     process.exit(0);

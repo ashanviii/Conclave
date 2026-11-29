@@ -1,5 +1,5 @@
 {
-  "name": "@aggregator/contracts",
+  "name": "@conclave/contracts",
   "version": "0.1.0",
   "private": true,
   "type": "module",

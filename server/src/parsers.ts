@@ -1,5 +1,5 @@
 // Turn raw CLI stdout lines into structured output entries.
-import type { NewEntry, RunMeta } from '@aggregator/contracts';
+import type { NewEntry, RunMeta } from '@conclave/contracts';
 import type { OutputParser } from './agents.ts';
 
 export interface ParseResult {

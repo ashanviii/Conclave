@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { MenuIcon } from 'lucide-react';
 import { Button } from './components/ui/button.tsx';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from './components/ui/dialog.tsx';
-import type { AgentInfo, CreateTaskRequest, OutputEntry, Run, RunSummary, ServerConfig, Task, TaskWithRuns } from '@aggregator/contracts';
+import type { AgentInfo, CreateTaskRequest, OutputEntry, Run, RunSummary, ServerConfig, Task, TaskWithRuns } from '@conclave/contracts';
 import { api, connectLive } from './api.ts';
 import { useTheme } from './lib/theme.ts';
 import { TooltipProvider } from './components/ui/tooltip.tsx';

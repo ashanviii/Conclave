@@ -25,7 +25,7 @@ function Root() {
   const path = usePath();
   const isApp = path === '/app' || path.startsWith('/app/');
   useEffect(() => {
-    document.title = isApp ? 'Agent Aggregator' : 'Agent Aggregator · Every coding agent, side by side';
+    document.title = isApp ? 'Conclave' : 'Conclave · Every coding agent, side by side';
   }, [isApp]);
   return isApp ? (
     <Suspense fallback={<div className="bg-background h-dvh" />}>

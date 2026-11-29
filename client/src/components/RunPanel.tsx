@@ -14,7 +14,7 @@ import {
   SquareIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { AgentInfo, GitActionResult, OutputEntry, PendingApproval, RunSummary, ServerConfig } from '@aggregator/contracts';
+import type { AgentInfo, GitActionResult, OutputEntry, PendingApproval, RunSummary, ServerConfig } from '@conclave/contracts';
 import { api } from '@/api';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

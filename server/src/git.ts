@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
-import type { DiffResult } from '@aggregator/contracts';
+import type { DiffResult } from '@conclave/contracts';
 
 function exec(cmd: string, args: string[], cwd: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -96,7 +96,7 @@ export async function hasChanges(dir: string): Promise<boolean> {
 /** Identity flags so commits work even when the user never configured git. */
 async function identityArgs(dir: string): Promise<string[]> {
   const email = await git(['config', 'user.email'], dir).catch(() => '');
-  return email.trim() ? [] : ['-c', 'user.name=Agent Aggregator', '-c', 'user.email=agent-aggregator@localhost'];
+  return email.trim() ? [] : ['-c', 'user.name=Conclave', '-c', 'user.email=conclave@localhost'];
 }
 
 /** Stage and commit everything. Returns the new commit sha, or null if there was nothing to commit. */

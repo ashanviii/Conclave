@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react';
 import { BotIcon, MoonIcon, PlusIcon, RefreshCwIcon, SunIcon, TerminalIcon } from 'lucide-react';
-import type { AgentInfo, TaskWithRuns } from '@aggregator/contracts';
+import type { AgentInfo, TaskWithRuns } from '@conclave/contracts';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/lib/router';
 import { Kbd } from '@/components/ui/kbd';
@@ -28,11 +28,11 @@ export default function Sidebar({ tasks, agents, selected, connected, theme, onS
   return (
     <aside className={cn('bg-sidebar hidden w-64 shrink-0 flex-col border-r md:flex', className)}>
       <div className="flex h-14 items-center gap-2.5 px-4">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="Agent Aggregator home">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Conclave home">
           <span className="bg-primary text-primary-foreground grid size-7 place-items-center rounded-lg transition-transform duration-200 group-hover:-rotate-6">
             <TerminalIcon className="size-4" />
           </span>
-          <span className="text-sm font-semibold tracking-tight">Agent Aggregator</span>
+          <span className="text-sm font-semibold tracking-tight">Conclave</span>
         </Link>
         <Tip content={connected ? 'Connected' : 'Reconnecting…'} side="right">
           <span className="ml-auto inline-flex size-5 items-center justify-center">

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Agent Aggregator
+# Conclave
 
 **Every coding agent. One window.**
 
@@ -20,7 +20,7 @@ approve their risky steps, and ship the best result as a commit, a merge or a pu
 
 Each coding agent is good at different things, and the only way to know which one handles *your* task best is to try them. Doing that by hand means juggling terminals, copying prompts and untangling edits that land in the same files.
 
-Agent Aggregator runs them **in parallel, each in its own git worktree**, streams everything into one UI, and lets you keep the winner.
+Conclave runs them **in parallel, each in its own git worktree**, streams everything into one UI, and lets you keep the winner.
 
 - **No new accounts or API keys.** It drives the agent CLIs you already have installed and signed in, on the plans you already pay for.
 - **Nothing leaves your machine that wouldn't anyway.** The server listens on `localhost` only. Each agent talks to its own provider, exactly as it does in your terminal.
