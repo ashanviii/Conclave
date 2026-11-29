@@ -1,0 +1,17 @@
+{
+  "name": "@aggregator/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wire types shared by the server and the web client (types only, no runtime code)",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "agents": [
+    {
+      "id": "kiro-acp",
+      "name": "Kiro (ACP)",
+      "vendor": "AWS",
+      "protocol": "acp",
+      "command": "kiro-cli",
+      "args": ["acp"],
+      "description": "Any Agent Client Protocol agent: give the command that starts its ACP server"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor Agent",
+      "vendor": "Cursor",
+      "protocol": "cli",
+      "command": "cursor-agent",
+      "args": ["-p", "--output-format", "text"],
+      "stdin": true,
+      "description": "One-shot CLI; the prompt is sent over stdin"
+    },
+    {
+      "id": "opencode-run",
+      "name": "OpenCode (run)",
+      "vendor": "SST",
+      "protocol": "cli",
+      "command": "opencode",
+      "args": ["run", "{prompt}"],
+      "description": "One-shot CLI; {prompt} and {mode} are substituted into args"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "coding-agent-aggregator",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Orchestrate multiple coding agents (Claude Code, Codex, Gemini, Aider, ACP agents, custom) from one UI",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server",
+    "typecheck": "tsc -p packages/contracts && tsc -p server && tsc -p client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.9.3"
+  }
+}
