@@ -76,7 +76,8 @@ const BUILTIN_AGENTS: AgentDefinition[] = [
     description: 'OpenAI Codex CLI (codex exec)',
     capabilities: cliCaps,
     build: ({ prompt, mode }) => ({
-      args: ['exec', '--skip-git-repo-check', ...(mode === 'edit' ? ['--full-auto'] : ['--sandbox', 'read-only']), '-'],
+      // --full-auto was removed in Codex 0.17x; --sandbox works on old and new versions.
+      args: ['exec', '--skip-git-repo-check', '--sandbox', mode === 'edit' ? 'workspace-write' : 'read-only', '-'],
       stdin: prompt,
     }),
   },

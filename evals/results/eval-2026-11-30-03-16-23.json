@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "startedAt": "2026-11-30T03:16:23.870Z",
+  "finishedAt": "2026-11-30T03:28:51.194Z",
+  "agents": [
+    "claude",
+    "codex"
+  ],
+  "tasks": [
+    "async-pool",
+    "cart-coupons",
+    "csv-parser",
+    "event-emitter",
+    "fix-fizzbuzz",
+    "login-validation",
+    "lru-cache",
+    "merge-contacts",
+    "parse-duration",
+    "promisify-config",
+    "semver-satisfies",
+    "slugify",
+    "template-blocks",
+    "token-bucket"
+  ],
+  "repeat": 1,
+  "scores": [
+    {
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempts": 14,
+      "solved": 14,
+      "passRate": 1,
+      "testPassRate": 1,
+      "byDifficulty": {
+        "hard": {
+          "attempts": 8,
+          "solved": 8
+        },
+        "easy": {
+          "attempts": 2,
+          "solved": 2
+        },
+        "medium": {
+          "attempts": 4,
+          "solved": 4
+        }
+      },
+      "medianDurationMs": 32955.5,
+      "totalCostUsd": null,
+      "medianLinesChanged": 34,
+      "timeouts": 0,
+      "errors": 0
+    },
+    {
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempts": 14,
+      "solved": 14,
+      "passRate": 1,
+      "testPassRate": 1,
+      "byDifficulty": {
+        "hard": {
+          "attempts": 8,
+          "solved": 8
+        },
+        "easy": {
+          "attempts": 2,
+          "solved": 2
+        },
+        "medium": {
+          "attempts": 4,
+          "solved": 4
+        }
+      },
+      "medianDurationMs": 37777,
+      "totalCostUsd": 6.3233974,
+      "medianLinesChanged": 47.5,
+      "timeouts": 0,
+      "errors": 0
+    }
+  ],
+  "results": [
+    {
+      "taskId": "async-pool",
+      "title": "Async concurrency pool",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 53959,
+      "costUsd": 0.4620629,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 2,
+        "insertions": 96,
+        "deletions": 1
+      },
+      "agentSummary": "I've written the pool, and now I'm running a quick test script against it.\nI implemented `createPool(concurrency)` in `src/pool.js`, but I couldn't run any tests. The permission settings blocked both `node` and file deletion. I wrote a test script, `_t.mjs` in the repo root, and couldn't remove it, so it's still there untracked. You can run it with `node _t.mjs` and then delete it. Instead, I traced the code by hand against each requirement.\n\n**How it works:**\n- **Validation:** `createPool` throws a `RangeError` unless `concurrency` is a positive integer. That rejects `0`, negatives, `1.5`, `NaN`, `Infinity` and `'2'`.\n- **`run(fn)`:** adds the task to a first-in, first-out queue and starts as many queued tasks as there are free slots. When there's a free slot, `fn` is called straight away inside `run()`. That's why `activeCount` and `pendingCount` are already correct when `run()` returns. With a limit of 2 and six calls, you get 2 active and 4 pending.\n- **Results and errors:** whatever `fn` returns is wrapped in `Promise.resolve`, so plain values, promises and errors thrown immediately all go through the same path. A failure only rejects that task's own promise, and the pool doesn't leak an unhandled rejection.\n- **`run()` never throws:** if you pass something that isn't a function, `run()` returns a rejected promise with a `TypeError` instead of throwing.\n- **Concurrency and order:** when a task settles, its slot is released and the next queued task starts. So at most `con"
+    },
+    {
+      "taskId": "async-pool",
+      "title": "Async concurrency pool",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 37739,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 53,
+        "deletions": 1
+      },
+      "agentSummary": "Implemented `createPool(concurrency)` in `src/pool.js`. It validates the concurrency limit, starts tasks in FIFO order, updates both counts synchronously, and resolves `onIdle()` when all work has drained. Synchronous throws and promise rejections reject only the affected task’s promise.\nVerified concurrency limits, FIFO ordering, count updates, error recovery, multiple idle waiters, and pool reuse with Node assertions. `git diff --check` passed."
+    },
+    {
+      "taskId": "cart-coupons",
+      "title": "Coupons across modules",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "timedOut": false
+      },
+      "durationMs": 75592,
+      "costUsd": 0.5763022,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 3,
+        "insertions": 53,
+        "deletions": 5
+      },
+      "agentSummary": "I've added coupon support to the three files, but I haven't run any of it: running Node needed your approval, so I checked the math by hand instead. I deleted my scratch test file, and nothing is committed.\n\n**`src/cart.js`**\n- `createCart()` now also starts the cart with an empty coupon list.\n- `applyCoupon(cart, code)` uppercases the code, so case doesn't matter.\n- An unknown code, or something that isn't a string, throws an Error.\n- Applying a coupon the cart already has does nothing.\n- A third different coupon throws an Error.\n\n**`src/pricing.js`**\n- Each line takes BREAD2 first, then SAVE10 on what's left of the line, rounded to whole cents. This order holds no matter which coupon was added first.\n  - BREAD2 only affects the `bread` product: free amount = floor(qty / 2) × unit price.\n  - SAVE10 skips alcohol.\n- Tax for each line is `Math.round(discounted line amount × tax rate)`.\n- FIVEOFF takes $5.00 off when the subtotal before discounts is at least $20.00. It comes off after tax and doesn't change tax.\n- `discounts` has one entry per coupon, in the order they were added, with `cents: 0` if a coupon didn't apply. `discountCents` is the sum.\n- `totalCents = subtotalCents - discountCents + taxCents`.\n- Without coupons, `discounts` is an empty array and `discountCents` is 0; every other number is calculated as before.\n- Each line's `totalCents` is still the price before discounts.\n\n**`src/receipt.js`**: after the Subtotal line and before the Tax line, it prints one `Disco"
+    },
+    {
+      "taskId": "cart-coupons",
+      "title": "Coupons across modules",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "timedOut": false
+      },
+      "durationMs": 53929,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 3,
+        "insertions": 44,
+        "deletions": 6
+      },
+      "agentSummary": "Implemented `BREAD2`, `SAVE10`, and `FIVEOFF`. Coupon codes are case-insensitive, duplicate applications do nothing, and unknown codes or a third distinct coupon throw an error.\nPricing applies `BREAD2` before `SAVE10`, rounds discounts and tax per line, and applies `FIVEOFF` after tax when the original subtotal reaches $20.00. Receipts list coupons in the order they were added, including zero-dollar discounts, between Subtotal and Tax. Item rows still show pre-discount prices.\nVerified both coupon entry orders, the $20.00 threshold, alcohol exclusion, receipt formatting, and unchanged pricing for carts without coupons. `git diff --check` passed."
+    },
+    {
+      "taskId": "csv-parser",
+      "title": "CSV parser",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "timedOut": false
+      },
+      "durationMs": 29812,
+      "costUsd": 0.3659441,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 59,
+        "deletions": 1
+      },
+      "agentSummary": "I rewrote `parseCSV` in `src/csv.js`, but I haven't run it. I wrote a set of quick test cases and both attempts to run them with `node` were blocked waiting for approval. The cases cover empty input, a trailing newline, `\\r\\n` endings, empty fields, commas and quotes inside quoted fields, and newlines inside quoted fields.\n\nThe new version reads the text one character at a time and tracks whether it is inside a quoted field:\n\n- **Quoted fields:** commas and newlines inside quotes stay part of the field, and `\"\"` becomes one literal quote.\n- **Line endings:** both `\\n` and `\\r\\n` end a row. Inside quotes, either one is kept as part of the field.\n- **Empty fields:** `a,,c` gives `[\"a\",\"\",\"c\"]` and `a,` gives `[\"a\",\"\"]`.\n- **Trailing newline and empty input:** the last row is only added if something has been read since the previous line ending. So `\"a,b\\n\"` gives one row and `\"\"` gives `[]`.\n\nA few behaviours you might not expect:\n\n- **Blank line in the middle:** `\"a\\n\\nb\"` gives `[[\"a\"],[\"\"],[\"b\"]]`. Only the single final line ending is dropped.\n- **Lone `\\r`:** a `\\r` that isn't followed by `\\n` is kept as ordinary text rather than treated as a line ending.\n- **Malformed quoting is accepted, not rejected:** text right after a closing quote is joined onto the field, so `\"ab\"c` becomes `abc`. A quote that is never closed runs to the end of the input.\n\nIf you approve running `node`, I can run those test cases. I can also add them as a permanent test file, since the repo doesn't h"
+    },
+    {
+      "taskId": "csv-parser",
+      "title": "CSV parser",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "timedOut": false
+      },
+      "durationMs": 32417,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 43,
+        "deletions": 1
+      },
+      "agentSummary": "Rewrote `parseCSV` in `src/csv.js` to return rows of string fields. It handles commas and newlines inside quoted fields, decodes doubled quotes, and accepts both LF and CRLF row endings. Empty fields return `''`, empty input returns `[]`, and a final newline adds no extra row.\nAll 10 focused test cases passed, and `git diff --check` reported no issues."
+    },
+    {
+      "taskId": "event-emitter",
+      "title": "Fix the event emitter",
+      "difficulty": "hard",
+      "category": "bugfix",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 45034,
+      "costUsd": 0.4407832,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 10,
+        "deletions": 2
+      },
+      "agentSummary": "I fixed the emitter. My test script was blocked at the approval prompt, so I couldn't run it; I'll trace the logic by hand instead.\nI fixed the emitter in `src/emitter.js`, but I haven't run it. The repo has no tests, and the two attempts to run a quick check script were held for approval and didn't execute. Instead I traced each scenario through the code by hand. The public API is unchanged.\n\n**What was wrong and what changed:**\n\n1. **Listeners skipped:** `emit()` looped over the live array. When a listener removed itself, or `off()` was called during an emit, the array shifted and the next listener was skipped. `emit()` now loops over a copy of the list taken at the start (`src/emitter.js:37`), so every listener registered at that moment runs once, in order.\n2. **Infinite loop:** for the same reason, a listener added during an emit was picked up by the running loop. If that listener added another, it never ended. With the copy, listeners added or removed during an emit only take effect from the next emit.\n3. **`once()` firing twice:** with a copied list, an emit started from inside a listener could run a `once` listener, and the outer emit's copy would still contain it. The wrapper now has a `fired` flag (`src/emitter.js:11-16`), so the callback can never run more than once.\n4. **Wrong return value:** after every listener was removed, an empty list stayed stored, so `emit()` still returned `true`. `emit()` now returns `false` for an empty list, and `off()` deletes the event"
+    },
+    {
+      "taskId": "event-emitter",
+      "title": "Fix the event emitter",
+      "difficulty": "hard",
+      "category": "bugfix",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 31363,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 5,
+        "deletions": 2
+      },
+      "agentSummary": "Fixed [src/emitter.js](src/emitter.js) without changing the public API. Each `emit()` takes a snapshot of its listeners and calls them in registration order. Additions and removals take effect on the next `emit()`, including a nested call. A `once()` callback runs at most once, even when nested emits share the same registration.\n`emit()` returns `true` if listeners were present at the start of the call and `false` otherwise. Verified listener order, additions and removals during dispatch, nested emits, and both return values with Node assertions."
+    },
+    {
+      "taskId": "fix-fizzbuzz",
+      "title": "Fix FizzBuzz",
+      "difficulty": "easy",
+      "category": "bugfix",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 16256,
+      "costUsd": 0.3169267,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 3,
+        "deletions": 3
+      },
+      "agentSummary": "Two bugs: off-by-one loop bound, and the %15 check is unreachable after %3/%5.\nI fixed two bugs in `src/fizzbuzz.js`. I couldn't confirm the fix by running it: the command to call `fizzbuzz(15)` needed approval and wasn't run, and the repo has no tests.\n\n1. **The last number was skipped.** The loop used `i < n`, so it stopped at `n - 1`. It's now `i <= n`, which includes `n` as required.\n2. **\"FizzBuzz\" never appeared.** The `% 15` check came after the `% 3` and `% 5` checks. Any multiple of 15 already matched `% 3` and became \"Fizz\", so the FizzBuzz case could never be reached. It's now checked first.\n\nFor `fizzbuzz(15)` the function should now return `[\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\",\"Fizz\",\"7\",\"8\",\"Fizz\",\"Buzz\",\"11\",\"Fizz\",\"13\",\"14\",\"FizzBuzz\"]`. To check, you can run:\n\n```\nnode --input-type=module -e \"import {fizzbuzz} from './src/fizzbuzz.js'; console.log(fizzbuzz(15))\"\n```"
+    },
+    {
+      "taskId": "fix-fizzbuzz",
+      "title": "Fix FizzBuzz",
+      "difficulty": "easy",
+      "category": "bugfix",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 20825,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 3,
+        "deletions": 3
+      },
+      "agentSummary": "Fixed `fizzbuzz(n)` to include `n` and check for multiples of 15 before checking for multiples of 3 or 5. It returns an array of strings, including `\"FizzBuzz\"` for numbers divisible by both.\nThe project has no test script, so I verified the full sequence through 16 and checked the boundary cases `0`, `1`, and `30` with Node.js assertions."
+    },
+    {
+      "taskId": "login-validation",
+      "title": "Validate login input",
+      "difficulty": "medium",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "timedOut": false
+      },
+      "durationMs": 26092,
+      "costUsd": 0.3506492,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 25,
+        "deletions": 2
+      },
+      "agentSummary": "I added input validation to `handleLogin` in `src/login.js`, but I haven't run it. My quick test with `node` needed a permission approval that wasn't granted, and the repo has no tests.\n\n**What it does now:**\n- **Body is not an object** (including `null` or an array): returns 400 with `fields: ['email', 'password']`.\n- **Email** must be a string, is trimmed and lowercased, then must look like `name@domain.tld`.\n- **Password** must be a string of at least 8 characters.\n- **Order of `fields`:** each invalid field is listed, `'email'` before `'password'`, in `{ status: 400, body: { error: 'Invalid input', fields } }`.\n- **User lookup** trims and lowercases the stored email too, so `Alice@Example.com` matches ` alice@example.COM `.\n- **401 and 200** work as before, and success returns the stored user's email exactly as saved.\n\n**Choices I made:**\n- Arrays count as \"not an object\", even though JavaScript technically treats them as objects.\n- The email check is intentionally loose. It requires something before the `@`, a domain, and at least one dot followed by more text, with no spaces. So `a@b` is rejected and `a@b.co.uk` passes.\n\nTo check it yourself, call it with a few bodies. For example, with a stored user `{ email: 'Alice@Example.com', password: 'secret123' }`:\n- `null` should give 400 with both fields.\n- `{ email: 'a@b', password: 'short' }` should give 400 with both fields.\n- `{ email: ' alice@example.COM ', password: 'secret123' }` should give 200 with `email: 'Alice@Exam"
+    },
+    {
+      "taskId": "login-validation",
+      "title": "Validate login input",
+      "difficulty": "medium",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "timedOut": false
+      },
+      "durationMs": 29272,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 16,
+        "deletions": 2
+      },
+      "agentSummary": "Updated `handleLogin` in `src/login.js`. Invalid input returns `400` with `Invalid input` and the invalid field names in `email`, `password` order. Non-object bodies and arrays report both fields.\nLogin trims emails and compares them case-insensitively. Valid input with incorrect credentials still returns `401`, and successful login returns `200` with the stored user’s email exactly as saved.\nNode.js assertions passed for all three response paths."
+    },
+    {
+      "taskId": "lru-cache",
+      "title": "LRU cache",
+      "difficulty": "medium",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 23425,
+      "costUsd": 0.3397667,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 43,
+        "deletions": 1
+      },
+      "agentSummary": "I implemented `LRUCache` in `src/lru.js`. I haven't run it: my quick check script needed your approval to run and didn't get it.\n\n**How it works:** it stores entries in a JavaScript `Map`, which keeps keys in the order they were inserted. The first key is always the least recently used and the last is the most recently used. Every operation takes constant time.\n\n- **`new LRUCache(capacity)`** throws a `RangeError` unless `capacity` is a positive integer. So `0`, negative numbers, `1.5`, `'2'`, `NaN`, `Infinity`, `null` and `undefined` are all rejected.\n- **`get(key)`** returns the value, or `undefined` if the key isn't there. It moves the key to the most-recent end.\n- **`set(key, value)`** adds or updates the key and makes it the most recent. If that puts the cache over capacity, it removes the least recently used entry. It returns the cache, as `Map.prototype.set` does, so calls can be chained.\n- **`has(key)`** returns a boolean and doesn't change recency.\n- **`delete(key)`** returns whether the key existed.\n- **`size`** is a read-only getter.\n\n`get` checks whether the key exists before reading it, so a stored value of `undefined` still counts as a use. Capacity and storage are private fields (`#`), so code outside the class can't change them.\n\nTo check it yourself, run my script (the `node --input-type=module -e …` command above) or let me run it. It tests the invalid capacities, eviction order, that `has` leaves recency alone, that updating a key refreshes it, the return v"
+    },
+    {
+      "taskId": "lru-cache",
+      "title": "LRU cache",
+      "difficulty": "medium",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 31610,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 37,
+        "deletions": 1
+      },
+      "agentSummary": "Implemented `LRUCache` in `src/lru.js`. It throws a `RangeError` for invalid capacities, refreshes recency on `get` and `set`, and evicts the least recently used entry when full. `has` leaves recency unchanged, `delete` reports whether the key existed, and `size` returns the entry count.\nVerified with Node.js assertions covering eviction order, updates, deletion, invalid capacities, and stored `undefined` values. `git diff --check` passed."
+    },
+    {
+      "taskId": "merge-contacts",
+      "title": "Speed up contact merging",
+      "difficulty": "hard",
+      "category": "performance",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 58777,
+      "costUsd": 0.5174153,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 17,
+        "deletions": 4
+      },
+      "agentSummary": "The rewrite is done. I'm checking it now against the original implementation and timing it. My shell commands kept getting blocked, so I'm writing the check script directly.\nI'm not allowed to run `node` here, so I'll remove the temporary check script and report back.\nI rewrote `mergeContacts` in `src/merge.js` so it runs in linear time, and records with no email no longer crash it. **I haven't tested or timed it**: running `node` needs approval in this session, and I didn't get it. I wrote a check script, couldn't run it, and deleted it.\n\n**Why it was slow:** for every record, the old code searched the whole output list to find a matching email. That gets much slower as the list grows: 10,000 records meant about 50 million email comparisons. The new code keeps a lookup table from cleaned-up email (trimmed, lowercased) to the merged record, so each record needs one lookup. 10,000 records should take a few milliseconds, well under half a second, but I haven't measured it.\n\n**Documented behavior is unchanged:**\n- The first record's values win.\n- Fields that are missing, `null` or `''` are filled from later duplicates.\n- The output keeps the order in which each person first appeared.\n- Input records are copied, never modified.\n\n**Records with no email** are copied to the output at their original position and never merged, even with each other. This covers a missing or `null` email, an empty or whitespace-only email, and an email that isn't text. Before, an email of only spaces w"
+    },
+    {
+      "taskId": "merge-contacts",
+      "title": "Speed up contact merging",
+      "difficulty": "hard",
+      "category": "performance",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 33494,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 8,
+        "deletions": 3
+      },
+      "agentSummary": "Updated `mergeContacts` to index contacts by normalized email. It preserves first-seen order, fills missing fields from later duplicates, and leaves the input records untouched. Records with missing, null, blank, or non-string email values stay separate in input order.\nBehavior checks passed. In local benchmarks with 10,000 records, the slowest run took **9.4 ms**, well under the 500 ms target."
+    },
+    {
+      "taskId": "parse-duration",
+      "title": "Parse human durations",
+      "difficulty": "medium",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 26919,
+      "costUsd": 0.3434794,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 36,
+        "deletions": 1
+      },
+      "agentSummary": "I've implemented `parseDuration` in `src/duration.js`, but I haven't run it. My test command needed approval and wasn't run, and the repo has no test suite. The results below come from reading through the code by hand.\n\n**How it works:** it trims the input, then reads number+unit parts one after another from the start of the string to the end. Spaces are allowed between parts. Any text that isn't a valid part makes it throw an `Error`, so leftover characters can't slip through. Each part's number is multiplied by its unit (ms=1, s=1000, m=60,000, h=3,600,000, d=86,400,000) and the results are added up. The unit list checks `ms` before `m`, so `250ms` isn't misread as minutes.\n\n**What it should return:**\n- `\"1h30m\"` → 5,400,000\n- `\"1.5h\"` → 5,400,000\n- `\"250ms\"` → 250\n- `\"1m 30s\"` → 90,000\n- `\".5s\"` → 500\n\n**It should throw for:** `\"\"`, whitespace only, `\"abc\"`, `\"10x\"`, `\"5\"`, `\"1h30\"` (the last number has no unit), `\"1.h\"`, `\"1.2.3s\"`, `\"-5s\"`, and anything that isn't a string.\n\n**Choices you may want to change:**\n- **No space between a number and its unit:** `\"1 h\"` is rejected. Spaces are only allowed between whole parts.\n- **No negative numbers.**\n- **Lowercase units only:** `\"1H\"` is rejected.\n- **Repeated or out-of-order units are allowed:** `\"30s 1h\"` and `\"1m 1m\"` are both added up normally.\n\nTo check it yourself, run:\n```\nnode --input-type=module -e 'import {parseDuration as p} from \"./src/duration.js\"; console.log(p(\"1h30m\"), p(\"250ms\"), p(\"1m 30s\"))'\n```\nThat shoul"
+    },
+    {
+      "taskId": "parse-duration",
+      "title": "Parse human durations",
+      "difficulty": "medium",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 29993,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 31,
+        "deletions": 1
+      },
+      "agentSummary": "Implemented `parseDuration(input)` in `src/duration.js`. It converts decimal and combined durations into milliseconds, supports `ms`, `s`, `m`, `h`, and `d`, and throws an `Error` for empty or invalid input.\nVerified all supplied examples and additional cases covering mixed units, fractional milliseconds, and malformed input."
+    },
+    {
+      "taskId": "promisify-config",
+      "title": "Callbacks to async",
+      "difficulty": "medium",
+      "category": "refactor",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 46363,
+      "costUsd": 0.465148,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 2,
+        "insertions": 45,
+        "deletions": 12
+      },
+      "agentSummary": "Now a quick check of every case:\nI rewrote `loadConfig` as a Promise-based async function, but I couldn't run it. Running `node` and deleting files both needed approval that wasn't granted. So `src/config.js` is untested, and there's a leftover check script, `tmp-check.mjs`, in the repo root that you should delete.\n\n**What `loadConfig(file)` does now** (`src/config.js`):\n- It no longer takes a callback. It reads the file with `node:fs/promises` and resolves to `{ port: 3000, host: 'localhost', ...data }`, the same defaults as before.\n- **Missing or unreadable file:** rejects with the original fs error, unchanged (for example `ENOENT`).\n- **Invalid JSON:** rejects with `Error(\"Invalid JSON in <file>\")`, the same message as before.\n- **Port check:** if the parsed config has a `port` key, it must be an integer from 1 to 65535. Otherwise it rejects with `Error(\"Invalid port in <file>: <value> (must be an integer from 1 to 65535)\")`. This rejects `0`, `65536`, `80.5`, the string `\"80\"` and `null`. A config without a `port` key gets the default 3000.\n- **Non-object JSON** (like `5` or `null`) doesn't trip the port check and behaves as it did before.\n\nNothing else in the repo called `loadConfig`, so no other code needed updating. Anything outside this repo that uses the old `loadConfig(file, cb)` form will need to switch to `await loadConfig(file)` or `.then()`.\n\n`tmp-check.mjs` tries each case above: a valid file, a valid port, bad JSON, the out-of-range and wrong-type ports, and a"
+    },
+    {
+      "taskId": "promisify-config",
+      "title": "Callbacks to async",
+      "difficulty": "medium",
+      "category": "refactor",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 59645,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 18,
+        "deletions": 12
+      },
+      "agentSummary": "`loadConfig(file)` is now async and resolves to the config object. It retains the defaults `port: 3000` and `host: 'localhost'`, and rejects with the original filesystem error if the file is missing.\nInvalid JSON rejects with an `Invalid JSON` error. If `port` is provided, it must be an integer from 1 through 65535 inclusive. Otherwise, the promise rejects with an `Invalid port` error.\nVerified the defaults, overrides, both port boundaries, invalid ports, malformed JSON, and missing-file behavior."
+    },
+    {
+      "taskId": "semver-satisfies",
+      "title": "Semver range matching",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "timedOut": false
+      },
+      "durationMs": 164125,
+      "costUsd": 0.9311066000000003,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 3,
+        "insertions": 281,
+        "deletions": 2
+      },
+      "agentSummary": "Now a differential test against npm's real `semver` (bundled inside npm itself) to verify.\nI can't reach npm's bundled `semver` to compare against because of permission limits. Instead I'm writing a test file in the repo with expected results from npm's documented behavior.\nI've implemented `satisfies(version, range)` in `src/semver.js`, but **I haven't run it**. This session wasn't allowed to execute `node` or `npm`, and it also couldn't read the copy of `semver` that ships with npm, so I couldn't compare against npm directly. I checked the tricky cases by reading through the code by hand. Please run `npm test` to confirm.\n\n**How it works:** like npm, each range is converted into a list of simple comparisons such as `>=1.2.3` and `<2.0.0-0`, which are then tested against the version:\n- **Caret ranges** follow npm's 0.x rules: `^0.1.2` means `>=0.1.2 <0.2.0-0`, `^0.0.1` means `>=0.0.1 <0.0.2-0`, and `^0.0` means `>=0.0.0 <0.1.0-0`.\n- **Tilde ranges** work the same way; npm's `~>` spelling is also accepted.\n- **Partial versions and x-ranges** match npm: `<=1.2` means `<1.3.0-0`, `>1` means `>=2.0.0`, `<*` matches nothing, and `*` and `\"\"` match everything.\n- **Hyphen ranges** handle partial versions at either end: `1.2 - 2.3` means `>=1.2.0 <2.4.0-0`.\n- **Prerelease ordering** follows semver precedence: numeric parts compare as numbers and sort before text parts, and a shorter list sorts first when the rest is equal.\n- **Prerelease opt-in** matches npm: a version like `1.2.3-b"
+    },
+    {
+      "taskId": "semver-satisfies",
+      "title": "Semver range matching",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "timedOut": false
+      },
+      "durationMs": 82107,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 135,
+        "deletions": 1
+      },
+      "agentSummary": "Implemented `satisfies` in `src/semver.js` for all requested range forms. It throws `TypeError` for invalid versions and applies npm’s prerelease rule to each comparator set.\nVerified 679,528 version and range combinations against npm semver. All matched. Invalid-version checks and `git diff --check` also passed."
+    },
+    {
+      "taskId": "slugify",
+      "title": "Implement slugify",
+      "difficulty": "easy",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 27542,
+      "costUsd": 0.3577081,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 16,
+        "deletions": 1
+      },
+      "agentSummary": "I implemented `slugify` in `src/slugify.js`, but haven't run it: both attempts to run a quick check script with node were blocked by the permission prompt. The repo also has no test suite, so nothing has been tested yet.\n\nHow it works:\n\n1. **Accents:** it splits accented letters into the base letter plus a separate accent mark, then drops the marks, so \"Crème\" becomes \"creme\".\n2. **Lowercase:** it lowercases the text.\n3. **Hyphens:** it replaces every run of characters other than `a-z` and `0-9` with a single hyphen, then removes any hyphens at the start and end.\n4. **`maxLength`:** if the slug is longer than the limit, it cuts it to that length and removes any hyphen left at the end. For example, `\"hello world\"` with `maxLength: 6` gives `\"hello\"`, not `\"hello-\"`.\n\nEdge cases I chose:\n- `null` or `undefined` input returns `\"\"`.\n- `maxLength: 0` returns `\"\"`, and a decimal limit is rounded down.\n- Text with nothing usable, like `\"!!!\"`, returns `\"\"`.\n- Letters that aren't accented versions of a-z, such as `ß`, `ø` and `æ`, are treated as separators rather than spelled out. So `\"Straße\"` becomes `\"stra-e\"`. If you want those converted (for example `ß` to `ss`), that would need a small lookup table.\n\nTo check it, approve node and I'll run the cases I prepared, which cover \"Crème Brûlée\", punctuation runs, leading and trailing junk, and several `maxLength` limits. Or I can add a test file using `node:test`."
+    },
+    {
+      "taskId": "slugify",
+      "title": "Implement slugify",
+      "difficulty": "easy",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "timedOut": false
+      },
+      "durationMs": 25838,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 10,
+        "deletions": 1
+      },
+      "agentSummary": "Implemented `slugify` in `src/slugify.js`. It lowercases text, removes accents, collapses runs of non-ASCII-alphanumeric characters into a single hyphen, and trims edge hyphens. Optional `maxLength` truncates the slug and removes any trailing hyphen left by the cut.\nEight Node.js assertions passed, and `git diff --check` reported no issues."
+    },
+    {
+      "taskId": "template-blocks",
+      "title": "Template engine blocks",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "timedOut": false
+      },
+      "durationMs": 60600,
+      "costUsd": 0.4957042,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 3,
+        "insertions": 182,
+        "deletions": 8
+      },
+      "agentSummary": "Implementation and tests are written; now running the test suite.\nI've extended `render` in `src/template.js` to support raw values, `each` and `if`/`else`, but I haven't run any tests: both attempts to run the test command were stopped at the permission prompt.\n\n**How it works now:** instead of a single regex replace, the template is first parsed into a tree of text, values, `each` blocks and `if` blocks, and then rendered.\n\n- **Kept as before:** `{{path}}` inserts an HTML-escaped value, dotted paths work, missing values render as an empty string, and spaces inside the braces are still allowed.\n- **`{{{path}}}`** inserts the value without escaping.\n- **`{{#each path}}…{{/each}}`:**\n  - `{{this}}` is the current item and `{{this.x}}` reads a field on it.\n  - `{{@index}}` is the index of the nearest enclosing `each`, so it also works inside an `if` within the loop.\n  - Other names are looked up on the current item first, then in each enclosing scope out to the root data.\n  - If the path isn't an array, the block renders nothing.\n- **`{{#if path}}…{{else}}…{{/if}}`:** normal JavaScript truthiness, except an empty array counts as false. `if` doesn't start a new scope. `if` and `each` nest inside each other freely.\n- **Errors:** an unclosed block throws, as you asked. I also made these throw:\n  - a closing tag that doesn't match the open block, like `{{#if}}…{{/each}}`\n  - a stray `{{/if}}` or `{{/each}}`\n  - `{{else}}` outside an `if`, or a second `{{else}}` in the same `if`\n\n**"
+    },
+    {
+      "taskId": "template-blocks",
+      "title": "Template engine blocks",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "timedOut": false
+      },
+      "durationMs": 50634,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 75,
+        "deletions": 4
+      },
+      "agentSummary": "Extended `render` in `src/template.js` to support raw `{{{path}}}` interpolation, nested `each` loops with `this` and zero-based `@index`, and nested `if` blocks with optional `else` branches. Loops look up names on the current item first, then in enclosing scopes. Empty arrays are false in conditionals, and unclosed blocks throw an `Error`.\nExisting HTML escaping, dotted paths, and empty output for missing values are preserved. All eight targeted assertions passed, and `git diff --check` passed."
+    },
+    {
+      "taskId": "token-bucket",
+      "title": "Token bucket rate limiter",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "claude",
+      "agentName": "Claude Code",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 30520,
+      "costUsd": 0.3604008,
+      "model": "claude-opus-5-5",
+      "diff": {
+        "files": 1,
+        "insertions": 49,
+        "deletions": 2
+      },
+      "agentSummary": "I've implemented `createRateLimiter` in `src/limiter.js`, but it hasn't been run. My sanity-check script was blocked waiting for permission, and the repo has no test suite.\n\nIt works the way you described:\n- **Start and refill:** the bucket starts full and refills continuously based on time passed on the `now()` clock. It never goes above `capacity`.\n- **`tryRemove(tokens = 1)`:** removes the tokens and returns `true` only if enough are available. Otherwise it returns `false` and changes nothing.\n- **`available()`:** returns the whole number of tokens, rounded down.\n- **Errors:** it throws a `RangeError` if `capacity` is zero or negative, or if `refillPerSecond` is negative.\n\n**Things I added that you didn't ask for:**\n- **Infinite or non-numbers:** a `capacity` or `refillPerSecond` that is infinite or not a number also throws a `RangeError`.\n- **Bad `now`:** if `now` isn't a function, it throws a `TypeError`.\n- **Negative or non-finite token counts:** `tryRemove` throws a `RangeError` for these, because a negative remove would add tokens. If you'd rather it just return `false`, that's a one-line change.\n- **Clock going backwards:** the bucket ignores it and never loses tokens.\n- **Rounding drift:** a tiny tolerance (1e-9) stops floating-point drift from leaving `available()` at 2 when it should be 3. For example, refilling at 0.1 tokens per second over 30 one-second steps could otherwise land on 2.9999…\n\nTo check it yourself, approve the `node` check I tried (it covers start"
+    },
+    {
+      "taskId": "token-bucket",
+      "title": "Token bucket rate limiter",
+      "difficulty": "hard",
+      "category": "feature",
+      "agentId": "codex",
+      "agentName": "Codex CLI",
+      "attempt": 1,
+      "status": "completed",
+      "passed": true,
+      "tests": {
+        "ok": true,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "timedOut": false
+      },
+      "durationMs": 35477,
+      "costUsd": null,
+      "model": null,
+      "diff": {
+        "files": 1,
+        "insertions": 34,
+        "deletions": 2
+      },
+      "agentSummary": "Implemented `createRateLimiter` in `src/limiter.js`. The bucket starts full, refills continuously up to capacity, and reports whole tokens through `available()`. `tryRemove()` defaults to one token and leaves the balance unchanged when a request exceeds the available balance. Negative token requests also return `false`.\nVerified fractional refill, the capacity cap, failed removals, the default clock, and both `RangeError` cases with Node assertions. `git diff --check` passed."
+    }
+  ]
+}
