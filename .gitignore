@@ -4,3 +4,6 @@ data/
 agents.config.json
 *.log
 .DS_Store
+
+.vercel
+.env*

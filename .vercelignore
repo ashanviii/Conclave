@@ -1,0 +1,9 @@
+# Only the client and its workspace deps are needed to build the website.
+.claude
+data
+docs
+evals
+agents.config.json
+**/node_modules
+client/dist
+*.log
