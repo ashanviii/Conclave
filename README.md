@@ -122,15 +122,16 @@ npm run eval -- --list                       # tasks, and which agents are insta
 npm run eval -- --agents claude,codex,gemini  # run the full suite
 ```
 
-```
-Agent         Solved   Pass rate   Tests   Median time    Cost
-───────────   ──────   ─────────   ─────   ───────────   ─────
-Agent A          7/8         88%     97%         41.2s   $0.62
-Agent B          5/8         63%     84%         58.9s       –
-```
-<sub>Example output format; the numbers are illustrative.</sub>
+Latest run, all 14 tasks, one attempt each ([full report](evals/results/eval-2026-11-30-03-16-23.md)):
 
-- **14 tasks** covering bug fixes, features, a refactor, a performance fix and a multi-file change, from easy to hard (half are hard, so strong agents don't all max out), each with a starter repo, hidden `node:test` tests and a reference solution.
+| Agent | Solved | Hard | Median time | Total time | Lines changed | Cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Codex CLI | 14/14 | 8/8 | 33.0s | 9.2 min | 552 | not reported |
+| Claude Code (Opus 5.5) | 14/14 | 8/8 | 37.8s | 11.4 min | 960 | $6.32 |
+
+Both agents solved every task, so on this suite they differ in speed and diff size, not correctness. Codex finished faster overall and changed about 42% fewer lines. One attempt each, so small timing gaps are within normal variance.
+
+- **14 tasks** covering bug fixes, features, a refactor, a performance fix and a multi-file change, from easy to hard (8 of the 14 are hard), each with a starter repo, hidden `node:test` tests and a reference solution.
 - **Validated suite:** `npm run eval -- --validate` proves every task fails on its starter code and passes with its solution.
 - **Fair setup:** the same prompt and starting commit for every agent, each in its own worktree. Hidden tests are copied in only after the agent finishes.
 - **Reports** go to `evals/results/` as JSON (every attempt) and Markdown (leaderboard plus a task × agent matrix).
