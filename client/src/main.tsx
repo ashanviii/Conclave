@@ -1,12 +1,14 @@
 import { StrictMode, Suspense, lazy, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import Landing from './landing/Landing.tsx';
+import { STATIC_SITE } from './landing/install.ts';
 import { usePath } from './lib/router.tsx';
 import './index.css';
 
-// The app is loaded on demand so the landing page stays light.
+// The app is loaded on demand so the landing page stays light. The hosted
+// website (STATIC_SITE) has no server, so /app explains how to run it locally.
 // If a new build replaced the chunk, reload once to pick up the current one.
-const App = lazy(() =>
+const App = STATIC_SITE ? lazy(() => import('./landing/RunLocally.tsx')) : lazy(() =>
   import('./App.tsx').catch((err: unknown) => {
     const key = 'aa.chunk-reload';
     if (!sessionStorage.getItem(key)) {

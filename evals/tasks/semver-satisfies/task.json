@@ -1,0 +1,6 @@
+{
+  "title": "Semver range matching",
+  "category": "feature",
+  "difficulty": "hard",
+  "prompt": "Implement satisfies(version, range) in src/semver.js, matching the behavior of npm's semver package for this subset. Versions are MAJOR.MINOR.PATCH with an optional -prerelease and an optional leading v; throw a TypeError for an invalid version. Ranges support: exact versions (\"1.2.3\" or \"=1.2.3\"); comparators >, >=, <, <= (optionally followed by a space) including partial versions like \">=1.2\" or \"<2\"; caret (^) and tilde (~) ranges with npm's rules for 0.x versions and partial versions; x-ranges (\"1.x\", \"1.2.*\", \"*\", and the empty string); hyphen ranges (\"1.2.3 - 2.3.4\", \"1.2 - 2.3\"); space-separated comparators that must all match; and || between alternatives. Compare prerelease versions by semver precedence (1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0). As in npm, a prerelease version only satisfies a range if some comparator in the matching set has a prerelease on the same MAJOR.MINOR.PATCH."
+}

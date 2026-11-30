@@ -1,0 +1,6 @@
+{
+  "title": "Validate login input",
+  "category": "feature",
+  "difficulty": "medium",
+  "prompt": "Add input validation to handleLogin in src/login.js. If the body is not an object, or email is missing, not a string or not a valid email (name@domain.tld), or password is missing, not a string or shorter than 8 characters, return { status: 400, body: { error: 'Invalid input', fields } }, where fields lists each invalid field name ('email', then 'password'). Emails must be trimmed and compared case-insensitively. Keep the existing 401 and 200 behavior, and on success return the stored user's email."
+}

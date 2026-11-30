@@ -13,6 +13,7 @@
     "build": "npm run build -w client",
     "start": "npm run start -w server",
     "test": "npm test -w server",
+    "eval": "node server/src/eval/cli.ts",
     "typecheck": "tsc -p packages/contracts && tsc -p server && tsc -p client"
   },
   "devDependencies": {

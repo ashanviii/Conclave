@@ -1,0 +1,6 @@
+{
+  "title": "LRU cache",
+  "category": "feature",
+  "difficulty": "medium",
+  "prompt": "Implement the LRUCache class in src/lru.js. new LRUCache(capacity) throws a RangeError if capacity is not a positive integer. Methods: get(key) returns the value (or undefined) and marks the key as most recently used; set(key, value) inserts or updates the key, marks it most recently used, and evicts the least recently used entry when over capacity; has(key) returns a boolean without changing recency; delete(key) removes a key and returns whether it existed. The size getter returns the number of entries."
+}

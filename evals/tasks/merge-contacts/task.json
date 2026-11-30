@@ -1,0 +1,6 @@
+{
+  "title": "Speed up contact merging",
+  "category": "performance",
+  "difficulty": "hard",
+  "prompt": "mergeContacts in src/merge.js is far too slow: importing tens of thousands of contacts takes minutes. Make it fast enough to merge 10,000 records in well under half a second, without changing its documented behavior (see the comment above the function). It also crashes on records that have no email; such records must be kept as separate entries in their original position and never merged with anything."
+}

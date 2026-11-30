@@ -1,0 +1,6 @@
+{
+  "title": "Implement slugify",
+  "category": "feature",
+  "difficulty": "easy",
+  "prompt": "Implement slugify(input, options) in src/slugify.js. It must: lowercase the text; remove accents (\"Crème\" becomes \"creme\"); replace every run of characters that are not a-z or 0-9 with a single hyphen; and strip leading and trailing hyphens. options.maxLength (optional) truncates the result to at most that many characters, without leaving a trailing hyphen."
+}

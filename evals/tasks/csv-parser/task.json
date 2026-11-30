@@ -1,0 +1,6 @@
+{
+  "title": "CSV parser",
+  "category": "feature",
+  "difficulty": "hard",
+  "prompt": "Rewrite parseCSV(text) in src/csv.js so it handles real CSV. It returns an array of rows, each an array of string fields. Fields are separated by commas. Fields may be wrapped in double quotes; quoted fields may contain commas, newlines, and escaped quotes written as two double quotes (\"\"). Accept both \\n and \\r\\n line endings. Empty fields are empty strings. A trailing newline at the end of the input must not produce an extra row, and empty input returns []."
+}

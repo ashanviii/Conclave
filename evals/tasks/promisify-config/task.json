@@ -1,0 +1,6 @@
+{
+  "title": "Callbacks to async",
+  "category": "refactor",
+  "difficulty": "medium",
+  "prompt": "Refactor loadConfig in src/config.js from a callback API to an async function that returns a Promise: loadConfig(file) resolves to the config object. Keep the same defaults and error behavior: a missing file rejects with the original fs error, and invalid JSON rejects with an Error whose message contains \"Invalid JSON\". Also add validation: if port is present it must be an integer from 1 to 65535, otherwise reject with an Error whose message contains \"Invalid port\"."
+}

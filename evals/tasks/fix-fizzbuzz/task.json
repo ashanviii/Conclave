@@ -1,0 +1,6 @@
+{
+  "title": "Fix FizzBuzz",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "prompt": "Users report that fizzbuzz(n) in src/fizzbuzz.js returns the wrong sequence. It should return an array of strings for 1 to n inclusive: \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, \"FizzBuzz\" for multiples of both, otherwise the number itself. Find and fix the bugs."
+}

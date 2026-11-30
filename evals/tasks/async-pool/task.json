@@ -1,0 +1,6 @@
+{
+  "title": "Async concurrency pool",
+  "category": "feature",
+  "difficulty": "hard",
+  "prompt": "Implement createPool(concurrency) in src/pool.js. It throws a RangeError unless concurrency is a positive integer, and returns an object with: run(fn), which schedules fn (a function that may return a promise or a plain value, or throw) and returns a promise for its result; activeCount and pendingCount getters; and onIdle(), which returns a promise that resolves once nothing is running or queued (immediately if already idle). At most `concurrency` functions may run at once, and tasks must start in the order run() was called. A task that throws or rejects only rejects its own promise; the pool keeps going. run() itself must never throw. activeCount and pendingCount must be correct synchronously, right after run() is called."
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Parse human durations",
+  "category": "feature",
+  "difficulty": "medium",
+  "prompt": "Implement parseDuration(input) in src/duration.js. It converts strings like \"1h30m\", \"1.5h\", \"250ms\" or \"1m 30s\" into milliseconds (a number). Supported units: ms, s, m, h, d. A string may combine several number+unit parts, optionally separated by spaces, and numbers may have decimals. Throw an Error for empty or invalid input, such as \"\", \"abc\", \"10x\", or a number without a unit like \"5\"."
+}

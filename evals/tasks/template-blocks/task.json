@@ -1,0 +1,6 @@
+{
+  "title": "Template engine blocks",
+  "category": "feature",
+  "difficulty": "hard",
+  "prompt": "Extend render(template, data) in src/template.js. Keep the current behavior: {{path}} inserts a value with HTML escaping, dotted paths work, and missing values render as an empty string. Add: (1) {{{path}}} inserts the value without escaping. (2) {{#each path}}...{{/each}} repeats its content for every item of an array. Inside it, {{this}} is the current item, {{@index}} is its 0-based index, and other names are looked up on the current item first, then in the enclosing scopes. Blocks can be nested. (3) {{#if path}}...{{else}}...{{/if}} renders the first part when the value is truthy and the optional {{else}} part otherwise; an empty array counts as false. if and each blocks can be nested inside each other. A block that is never closed must throw an Error."
+}

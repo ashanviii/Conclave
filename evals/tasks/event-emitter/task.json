@@ -1,0 +1,6 @@
+{
+  "title": "Fix the event emitter",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "prompt": "Users of the Emitter class in src/emitter.js report that listeners are sometimes skipped, that a listener added from inside another listener can cause an infinite loop, and that once() listeners occasionally fire twice. Fix the emitter so that every listener registered when emit() is called runs exactly once for that emit, in registration order; listeners added or removed during an emit only take effect from the next emit; and a once() listener never runs more than once, even if the event is emitted again from inside a listener. emit() must return true if the event had any listeners when it was emitted, otherwise false. Do not change the public API."
+}

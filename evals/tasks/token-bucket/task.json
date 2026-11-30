@@ -1,0 +1,6 @@
+{
+  "title": "Token bucket rate limiter",
+  "category": "feature",
+  "difficulty": "hard",
+  "prompt": "Implement createRateLimiter({ capacity, refillPerSecond, now }) in src/limiter.js. It returns { tryRemove(tokens = 1), available() }. The bucket starts full with capacity tokens and refills continuously at refillPerSecond tokens per second, never exceeding capacity. tryRemove returns true and consumes the tokens if enough are available, otherwise returns false and consumes nothing. available() returns the number of whole tokens currently available (rounded down). now is an optional clock function returning milliseconds (default Date.now). Throw a RangeError if capacity is not positive or refillPerSecond is negative."
+}

@@ -20,6 +20,7 @@ import { Link } from '@/lib/router';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import HeroDemo from './HeroDemo.tsx';
+import { INSTALL } from './install.ts';
 import { Reveal } from './Reveal.tsx';
 
 const AGENTS = ['Claude Code', 'Codex', 'Gemini CLI', 'Aider', 'OpenCode', 'Any ACP agent'];
@@ -58,7 +59,6 @@ const FAQ = [
   },
 ];
 
-const INSTALL = ['npm install', 'npm run build', 'npm start'];
 
 export default function Landing() {
   const theme = useTheme();

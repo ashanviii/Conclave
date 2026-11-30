@@ -53,8 +53,11 @@ export async function createWorktree(opts: {
     throw new Error('Repository has no commits yet; worktree isolation needs at least one commit.');
   });
   const branch = `agent/${agentId}-${runId.slice(0, 8)}`;
-  const worktree = path.join(worktreesDir, runId);
   fs.mkdirSync(worktreesDir, { recursive: true });
+  // Use the long, canonical path. A Windows 8.3 short path (C:\Users\ABCDEF~1\...),
+  // common under %TEMP%, makes agents like Claude Code treat their own files as
+  // outside the working directory and refuse to edit them without approval.
+  const worktree = path.join(fs.realpathSync.native(worktreesDir), runId);
   await git(['worktree', 'add', '-b', branch, worktree, baseRef], root);
   // realpath normalizes Windows 8.3 short names / symlinks so the relative path is correct.
   const rel = path.relative(fs.realpathSync.native(root), fs.realpathSync.native(cwd));
@@ -66,7 +69,19 @@ export async function createWorktree(opts: {
 export async function removeWorktree(opts: { repo: string | null; worktree: string | null; branch: string | null }): Promise<void> {
   const { repo, worktree, branch } = opts;
   if (!repo) return;
-  if (worktree) await git(['worktree', 'remove', '--force', worktree], repo).catch(() => {});
+  if (worktree) {
+    // An agent process that was just stopped may still hold the folder open
+    // (Windows refuses to delete it until the process exits), so retry briefly,
+    // then delete the folder directly and let git forget the worktree.
+    for (let attempt = 0; attempt < 5 && fs.existsSync(worktree); attempt++) {
+      if (attempt) await new Promise((r) => setTimeout(r, 200 * attempt));
+      await git(['worktree', 'remove', '--force', worktree], repo).catch(() => {});
+    }
+    if (fs.existsSync(worktree)) {
+      fs.rmSync(worktree, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+    }
+    await git(['worktree', 'prune'], repo).catch(() => {});
+  }
   if (branch) await git(['branch', '-D', branch], repo).catch(() => {});
 }
 

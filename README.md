@@ -43,6 +43,7 @@ Conclave runs them **in parallel, each in its own git worktree**, streams everyt
 | **Isolated by default** | Every run gets its own `git worktree`, so parallel edits never collide. |
 | **Ship in one click** | Commit to the agent's branch, merge into your checkout (a conflicting merge is aborted cleanly), or push and open a PR with `gh`. |
 | **Live and persistent** | Output streams over WebSocket. Tasks, threads and git state survive restarts, and each task has its own link (`/app/t/<id>`). |
+| **Benchmark agents** | An eval harness scores agents on a task suite with hidden tests: pass rate, partial credit, time, cost and diff size. |
 | **Try it for free** | Built-in mock agents let you try every feature without installing or paying for anything. |
 
 ## Quick start
@@ -50,8 +51,8 @@ Conclave runs them **in parallel, each in its own git worktree**, streams everyt
 **Requirements:** Node **22.18+**, git, and at least one coding agent CLI installed and signed in. Without one, you can still use the mock agents.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/ashanviii/Conclave.git
+cd Conclave
 npm install
 npm run build
 npm start
@@ -112,6 +113,30 @@ Copy `agents.config.example.json` to `agents.config.json` and add an entry:
 }
 ```
 
+## Benchmarking agents
+
+Which agent is actually best for *your* kind of work? The eval harness runs agents on a suite of coding tasks and grades each attempt with hidden tests the agent never sees.
+
+```bash
+npm run eval -- --list                       # tasks, and which agents are installed
+npm run eval -- --agents claude,codex,gemini  # run the full suite
+```
+
+```
+Agent         Solved   Pass rate   Tests   Median time    Cost
+───────────   ──────   ─────────   ─────   ───────────   ─────
+Agent A          7/8         88%     97%         41.2s   $0.62
+Agent B          5/8         63%     84%         58.9s       –
+```
+<sub>Example output format; the numbers are illustrative.</sub>
+
+- **14 tasks** covering bug fixes, features, a refactor, a performance fix and a multi-file change, from easy to hard (half are hard, so strong agents don't all max out), each with a starter repo, hidden `node:test` tests and a reference solution.
+- **Validated suite:** `npm run eval -- --validate` proves every task fails on its starter code and passes with its solution.
+- **Fair setup:** the same prompt and starting commit for every agent, each in its own worktree. Hidden tests are copied in only after the agent finishes.
+- **Reports** go to `evals/results/` as JSON (every attempt) and Markdown (leaderboard plus a task × agent matrix).
+
+See [`evals/README.md`](evals/README.md) for the metrics and how to add tasks.
+
 ## How it works
 
 ```mermaid
@@ -169,6 +194,8 @@ server/src/parsers.ts            CLI output parsers
 server/src/git.ts                Worktrees, diffs, commit, merge, push, gh pr
 server/src/store.ts              JSON persistence
 server/src/mocks/                Mock CLI and ACP agents
+server/src/eval/                 Eval harness: task suite loader, runner, scoring, CLI
+evals/tasks/                     Benchmark tasks (starter repo, hidden tests, solution)
 client/src/landing/              Landing page
 client/src/components/           App UI (shadcn/ui + Tailwind v4 + Radix)
 ```
